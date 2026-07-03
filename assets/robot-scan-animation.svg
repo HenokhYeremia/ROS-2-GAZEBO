@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="180" viewBox="0 0 1200 180" role="img" aria-labelledby="title desc">
+  <title id="title">ROS 2 obstacle avoidance data flow animation</title>
+  <desc id="desc">Animated data moves from LiDAR through ROS 2 to the motion controller.</desc>
+  <defs>
+    <linearGradient id="bg"><stop stop-color="#06142d"/><stop offset="1" stop-color="#0b2d56"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="180" rx="24" fill="url(#bg)"/>
+  <g fill="none" stroke="#145da0" stroke-width="3"><path d="M270 90H455"/><path d="M630 90H815"/></g>
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <g transform="translate(150 90)">
+      <circle r="63" fill="#082447" stroke="#00d9ff" stroke-width="3"/>
+      <circle r="16" fill="#ff4b2b" filter="url(#glow)"><animate attributeName="r" values="12;20;12" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle r="28" stroke="#00d9ff" stroke-width="2"><animate attributeName="r" values="22;58" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" repeatCount="indefinite"/></circle>
+      <text y="-35" fill="#fff" font-size="18" font-weight="700">LiDAR</text><text y="45" fill="#7de8ff" font-size="13">360° RANGE SCAN</text>
+    </g>
+    <g transform="translate(540 90)">
+      <rect x="-85" y="-55" width="170" height="110" rx="18" fill="#0b315b" stroke="#3aa6ff" stroke-width="3"/>
+      <text y="-14" fill="#fff" font-size="20" font-weight="700">ROS 2 NODE</text><text y="15" fill="#7de8ff" font-size="13">/scan → decision</text>
+      <circle cx="-42" cy="35" r="5" fill="#00e5ff"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" repeatCount="indefinite"/></circle>
+      <circle cy="35" r="5" fill="#00e5ff"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" begin=".25s" repeatCount="indefinite"/></circle>
+      <circle cx="42" cy="35" r="5" fill="#00e5ff"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" begin=".5s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(930 90)">
+      <rect x="-110" y="-55" width="220" height="110" rx="28" fill="#0a3970" stroke="#ff9f1c" stroke-width="3"/>
+      <circle cx="-74" cy="58" r="20" fill="#04152b" stroke="#8fdcff" stroke-width="3"/><circle cx="74" cy="58" r="20" fill="#04152b" stroke="#8fdcff" stroke-width="3"/>
+      <rect x="-35" y="-73" width="70" height="30" rx="10" fill="#101c2f" stroke="#ff4b2b" stroke-width="3"/>
+      <text y="-3" fill="#fff" font-size="20" font-weight="700">DIFF DRIVE</text><text y="26" fill="#ffd08a" font-size="13">/cmd_vel</text>
+      <animateTransform attributeName="transform" type="translate" values="930 90;945 90;930 90" dur="2.4s" repeatCount="indefinite"/>
+    </g>
+  </g>
+  <g fill="#00e5ff" filter="url(#glow)"><circle r="6"><animateMotion dur="1.6s" repeatCount="indefinite" path="M270 90H455"/></circle><circle r="6"><animateMotion dur="1.6s" begin=".45s" repeatCount="indefinite" path="M630 90H815"/></circle></g>
+  <rect x="1065" y="52" width="50" height="76" rx="5" fill="#ff9f1c"/>
+</svg>

@@ -1,0 +1,10 @@
+**/__pycache__
+**/__pycache__/**
+**/*.pyc
+.git
+.pytest_cache
+**/.pytest_cache
+**/.pytest_cache/**
+robot_obstacle_avoidance/.pytest_cache
+Laporan*.pdf
+robot_obstacle_avoidance
